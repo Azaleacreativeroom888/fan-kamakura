@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>由来 | 鎌倉残照</title>
+<meta name="description" content="鎌倉残照の管理人のリンク集と、お問い合わせフォーム。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Old+Mincho:wght@400;600&family=Klee+One:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sumi:#2b2318;
+    --sumi-soft:#5c5140;
+    --washi:#efe7d6;
+    --washi-deep:#e4d9c2;
+    --red:#a4342a;
+    --red-deep:#7a2420;
+    --red-bright:#c14432;
+    --mizuiro:#8fb6c1;
+    --mizuiro-deep:#5f8b97;
+    --kogecha:#4a3222;
+    --kincha:#a9834f;
+    --shadow: 0 10px 30px -12px rgba(43,35,24,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background-color:var(--washi);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(74,50,34,0.055) 1px, transparent 0);
+    background-size: 3px 3px;
+    color:var(--sumi);
+    font-family:"Zen Old Mincho", serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.brand{
+    font-family:"Shippori Mincho", serif;
+  }
+
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:"Klee One", cursive;
+    font-size:0.82rem;
+    letter-spacing:0.32em;
+    color:var(--red-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:1.4em;
+    height:1px;
+    background:var(--kincha);
+  }
+
+  /* ---------- header / nav ---------- */
+  header{
+    position:relative;
+    padding: 1.6rem clamp(1.2rem, 5vw, 3rem) 0;
+  }
+  .header-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    border-bottom:1px solid rgba(74,50,34,0.25);
+    padding-bottom:1.2rem;
+  }
+  .brand{
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    color:var(--red-deep);
+    text-decoration:none;
+    display:inline-block;
+  }
+  .brand span{
+    display:block;
+    font-family:"Klee One", cursive;
+    font-size:0.66rem;
+    letter-spacing:0.22em;
+    color:var(--sumi-soft);
+    margin-top:0.25rem;
+    font-weight:500;
+  }
+  nav{
+    display:flex;
+    gap:0.5rem;
+    flex-wrap:wrap;
+  }
+  nav a{
+    text-decoration:none;
+    position:relative;
+    font-size:0.92rem;
+    letter-spacing:0.06em;
+    color:var(--washi);
+    background:linear-gradient(180deg, var(--kogecha), #3a2519);
+    padding:0.55rem 1.1rem 0.5rem;
+    border-radius:2px 2px 5px 5px;
+    box-shadow:0 3px 0 rgba(0,0,0,0.15), var(--shadow);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  nav a::before{
+    content:"";
+    position:absolute;
+    top:-7px; left:50%;
+    transform:translateX(-50%);
+    width:1px; height:7px;
+    background:var(--sumi-soft);
+    opacity:0.5;
+  }
+  nav a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 0 rgba(0,0,0,0.15), var(--shadow);
+  }
+  nav a.current{
+    background:linear-gradient(180deg, var(--red), var(--red-deep));
+  }
+
+  /* ---------- page intro ---------- */
+  .page-head{
+    padding: clamp(2.6rem,6vw,3.8rem) clamp(1.2rem,5vw,3rem) clamp(1.6rem,4vw,2.2rem);
+    text-align:center;
+  }
+  .page-head h1{
+    font-size:clamp(2.1rem,6vw,3rem);
+    color:var(--red-deep);
+    margin:0.6rem 0 0.7rem;
+    letter-spacing:0.05em;
+  }
+  .page-head p{
+    color:var(--sumi-soft);
+    max-width:32em;
+    margin:0 auto;
+    font-size:0.95rem;
+  }
+
+  .wave-divider{
+    height:24px;
+    width:100%;
+    background-image: radial-gradient(circle at 10px -6px, transparent 12px, var(--mizuiro) 13px, var(--mizuiro) 15px, transparent 16px);
+    background-size: 32px 26px;
+    opacity:0.55;
+  }
+
+  /* ---------- main ---------- */
+  .main-wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding: clamp(2.4rem,6vw,3.5rem) clamp(1.2rem,5vw,3rem) clamp(3rem,6vw,4rem);
+  }
+
+  .section-label{
+    font-family:"Klee One", cursive;
+    font-size:0.82rem;
+    letter-spacing:0.28em;
+    color:var(--red-deep);
+    margin:0 0 1rem;
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, rgba(169,131,79,0.55), transparent);
+  }
+
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:1.1rem;
+    margin-bottom:2.8rem;
+  }
+  @media (max-width:560px){ .link-grid{grid-template-columns:1fr;} }
+
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+    text-decoration:none;
+    background:linear-gradient(180deg, #f6f0e2, var(--washi-deep));
+    border:1px solid rgba(74,50,34,0.18);
+    border-top:4px solid var(--kogecha);
+    border-radius:4px;
+    padding:1rem 1.1rem;
+    box-shadow:var(--shadow);
+    transition:transform 0.25s ease, border-top-color 0.25s ease;
+  }
+  .link-card:hover{
+    transform:translateY(-3px);
+    border-top-color:var(--red);
+  }
+  .link-icon{
+    flex-shrink:0;
+    width:44px; height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    background:rgba(143,182,193,0.28);
+    border:1px solid rgba(95,139,151,0.4);
+    border-radius:3px;
+  }
+  .link-text{flex:1; min-width:0;}
+  .link-name{
+    display:block;
+    font-family:"Shippori Mincho", serif;
+    font-weight:700;
+    font-size:0.98rem;
+    color:var(--red-deep);
+    line-height:1.5;
+  }
+  .link-desc{
+    display:block;
+    font-size:0.78rem;
+    color:var(--sumi-soft);
+    line-height:1.6;
+    margin-top:0.15rem;
+  }
+  .link-arrow{
+    flex-shrink:0;
+    font-size:1.2rem;
+    color:var(--kincha);
+    transition:transform 0.25s ease, color 0.25s ease;
+  }
+  .link-card:hover .link-arrow{transform:translateX(3px); color:var(--red);}
+
+  /* ---------- form ---------- */
+  .form-card{
+    background:linear-gradient(180deg, #f6f0e2, var(--washi-deep));
+    border:1px solid rgba(74,50,34,0.18);
+    border-left:4px solid var(--red);
+    border-radius:4px;
+    padding:1.8rem clamp(1.2rem,4vw,2rem);
+    box-shadow:var(--shadow);
+    margin-bottom:2rem;
+  }
+  .form-intro{
+    font-size:0.9rem;
+    color:var(--sumi-soft);
+    margin:0 0 1.4rem;
+  }
+  .form-group{margin-bottom:1.1rem;}
+  .form-label{
+    display:block;
+    font-family:"Klee One", cursive;
+    font-size:0.8rem;
+    letter-spacing:0.14em;
+    color:var(--kogecha);
+    margin-bottom:0.35rem;
+  }
+  .required{color:var(--red); font-style:normal;}
+  .form-input,
+  .form-textarea{
+    width:100%;
+    background:#faf6ec;
+    border:1px solid rgba(74,50,34,0.3);
+    border-radius:3px;
+    padding:0.7rem 0.9rem;
+    color:var(--sumi);
+    font-family:"Zen Old Mincho", serif;
+    font-size:0.95rem;
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-input:focus,
+  .form-textarea:focus{
+    border-color:var(--mizuiro-deep);
+    box-shadow:0 0 0 3px rgba(143,182,193,0.35);
+  }
+  .form-textarea{resize:vertical; min-height:150px;}
+  .field-error{
+    display:block;
+    font-size:0.75rem;
+    color:var(--red);
+    margin-top:0.3rem;
+  }
+  .form-submit{
+    background:var(--red);
+    color:var(--washi);
+    border:none;
+    padding:0.75rem 1.9rem;
+    border-radius:3px;
+    font-family:"Zen Old Mincho", serif;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    cursor:pointer;
+    transition:background 0.2s ease;
+    margin-top:0.4rem;
+  }
+  .form-submit:hover{background:var(--red-bright);}
+  .form-submit:disabled{opacity:0.5; cursor:not-allowed;}
+
+  .form-success{
+    background:rgba(143,182,193,0.3);
+    border:1px solid var(--mizuiro-deep);
+    border-radius:3px;
+    padding:0.9rem 1.1rem;
+    text-align:center;
+    color:var(--kogecha);
+    font-size:0.92rem;
+    margin-bottom:1.2rem;
+  }
+  .form-error-global{
+    background:rgba(164,52,42,0.12);
+    border:1px solid rgba(164,52,42,0.45);
+    border-radius:3px;
+    padding:0.8rem 1rem;
+    color:var(--red-deep);
+    font-size:0.85rem;
+    margin-bottom:1.2rem;
+  }
+
+  .back-link{
+    display:inline-block;
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    color:var(--kogecha);
+    padding:0.5rem 1.1rem;
+    border:1px solid rgba(74,50,34,0.35);
+    border-radius:3px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .back-link:hover{color:var(--red); border-color:var(--red);}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--sumi);
+    color:#cfc3ac;
+    padding: clamp(2rem,5vw,2.8rem) clamp(1.2rem,5vw,3rem) 1.8rem;
+    margin-top:1rem;
+    text-align:center;
+  }
+  footer p{
+    max-width:760px;
+    margin:0 auto 0.8rem;
+    font-size:0.8rem;
+    line-height:1.9;
+    color:#a89a7c;
+  }
+  .hub-link{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5em;
+    font-size:0.85rem;
+    color:var(--mizuiro);
+    text-decoration:none;
+    border-bottom:1px solid rgba(143,182,193,0.4);
+    padding-bottom:2px;
+    margin-top:0.6rem;
+  }
+  .hub-link:hover{border-color:var(--mizuiro);}
+  .bottom-bar{
+    max-width:920px;
+    margin:1.8rem auto 0;
+    padding-top:1.2rem;
+    border-top:1px solid #3d3626;
+    font-size:0.75rem;
+    color:#7d715a;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    nav a:hover, .link-card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">鎌倉残照<span>KAMAKURA ZANSHŌ ARCHIVE</span></a>
+    <nav>
+      <a href="index.html">扉</a>
+      <a href="blog.html">日々の記</a>
+      <a href="gallery.html">図録</a>
+      <a href="about.html" class="current">由来</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="eyebrow">由来</span>
+  <h1>リンクと連絡先</h1>
+  <p>ご連絡は、以下のSNSかお問い合わせフォームからお願いします。</p>
+</div>
+
+<div class="wave-divider"></div>
+
+<main class="main-wrap">
+
+  <p class="section-label reveal">漫画・イラスト掲載サイト</p>
+  <div class="link-grid reveal">
+
+    <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+      <div class="link-icon">📚</div>
+      <div class="link-text">
+        <span class="link-name">ジャンプルーキー</span>
+        <span class="link-desc">オリジナル漫画を掲載中</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+      <div class="link-icon">🎨</div>
+      <div class="link-text">
+        <span class="link-name">Pixiv</span>
+        <span class="link-desc">二次創作はこちらに掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label reveal">SNS・その他</p>
+  <div class="link-grid reveal">
+
+    <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+      <div class="link-icon">🦋</div>
+      <div class="link-text">
+        <span class="link-name">Bluesky</span>
+        <span class="link-desc">近況・作品のお知らせ</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+      <div class="link-icon">🎬</div>
+      <div class="link-text">
+        <span class="link-name">YouTube（リリポピ）</span>
+        <span class="link-desc">動画チャンネル</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+      <div class="link-icon">🌸</div>
+      <div class="link-text">
+        <span class="link-name">リリポピのホームページ</span>
+        <span class="link-desc">別サイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label reveal">Azalea72のホームページ</p>
+  <div class="link-grid reveal">
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+      <div class="link-icon">📖</div>
+      <div class="link-text">
+        <span class="link-name">書評サイト</span>
+        <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+      <div class="link-icon">🍔</div>
+      <div class="link-text">
+        <span class="link-name">英語サイト（English Site）</span>
+        <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+      <div class="link-icon">☁️</div>
+      <div class="link-text">
+        <span class="link-name">水彩画サイト</span>
+        <span class="link-desc">水彩画掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <p class="section-label reveal">お問い合わせフォーム</p>
+
+  <div class="form-card reveal">
+    <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+    <div data-fs-success class="form-success" style="display:none;">
+      <p>メッセージを送信しました。ありがとうございます！</p>
+    </div>
+
+    <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+    <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="name">お名前</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="お名前" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+        <span data-fs-error="email" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+        <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+        <span data-fs-error="message" class="field-error"></span>
+      </div>
+
+      <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+
+    </form>
+  </div>
+
+  <a class="back-link" href="index.html">← 扉に戻る</a>
+
+</main>
+
+<footer>
+  <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+  <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+  <a class="hub-link" href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Azalea Creative Room へ戻る →</a>
+  <div class="bottom-bar">
+    <span>© 鎌倉残照</span>
+    <span>Azalea Creative Room</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
