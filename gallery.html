@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>図録 | 鎌倉残照</title>
+<meta name="description" content="鎌倉時代の絵巻、仏像、建築、甲冑など、気になったものの記録をまとめた図録。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Old+Mincho:wght@400;600&family=Klee+One:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sumi:#2b2318;
+    --sumi-soft:#5c5140;
+    --washi:#efe7d6;
+    --washi-deep:#e4d9c2;
+    --red:#a4342a;
+    --red-deep:#7a2420;
+    --red-bright:#c14432;
+    --mizuiro:#8fb6c1;
+    --mizuiro-deep:#5f8b97;
+    --kogecha:#4a3222;
+    --kincha:#a9834f;
+    --shadow: 0 10px 30px -12px rgba(43,35,24,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background-color:var(--washi);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(74,50,34,0.055) 1px, transparent 0);
+    background-size: 3px 3px;
+    color:var(--sumi);
+    font-family:"Zen Old Mincho", serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.brand{
+    font-family:"Shippori Mincho", serif;
+  }
+
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:"Klee One", cursive;
+    font-size:0.82rem;
+    letter-spacing:0.32em;
+    color:var(--red-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:1.4em;
+    height:1px;
+    background:var(--kincha);
+  }
+
+  /* ---------- header / nav ---------- */
+  header{
+    position:relative;
+    padding: 1.6rem clamp(1.2rem, 5vw, 3rem) 0;
+  }
+  .header-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    border-bottom:1px solid rgba(74,50,34,0.25);
+    padding-bottom:1.2rem;
+  }
+  .brand{
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    color:var(--red-deep);
+    text-decoration:none;
+    display:inline-block;
+  }
+  .brand span{
+    display:block;
+    font-family:"Klee One", cursive;
+    font-size:0.66rem;
+    letter-spacing:0.22em;
+    color:var(--sumi-soft);
+    margin-top:0.25rem;
+    font-weight:500;
+  }
+  nav{
+    display:flex;
+    gap:0.5rem;
+    flex-wrap:wrap;
+  }
+  nav a{
+    text-decoration:none;
+    position:relative;
+    font-size:0.92rem;
+    letter-spacing:0.06em;
+    color:var(--washi);
+    background:linear-gradient(180deg, var(--kogecha), #3a2519);
+    padding:0.55rem 1.1rem 0.5rem;
+    border-radius:2px 2px 5px 5px;
+    box-shadow:0 3px 0 rgba(0,0,0,0.15), var(--shadow);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  nav a::before{
+    content:"";
+    position:absolute;
+    top:-7px; left:50%;
+    transform:translateX(-50%);
+    width:1px; height:7px;
+    background:var(--sumi-soft);
+    opacity:0.5;
+  }
+  nav a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 0 rgba(0,0,0,0.15), var(--shadow);
+  }
+  nav a.current{
+    background:linear-gradient(180deg, var(--red), var(--red-deep));
+  }
+
+  /* ---------- page intro ---------- */
+  .page-head{
+    padding: clamp(2.6rem,6vw,3.8rem) clamp(1.2rem,5vw,3rem) clamp(1.6rem,4vw,2.2rem);
+    text-align:center;
+  }
+  .page-head h1{
+    font-size:clamp(2.1rem,6vw,3rem);
+    color:var(--red-deep);
+    margin:0.6rem 0 0.7rem;
+    letter-spacing:0.05em;
+  }
+  .page-head p{
+    color:var(--sumi-soft);
+    max-width:32em;
+    margin:0 auto;
+    font-size:0.95rem;
+  }
+
+  .wave-divider{
+    height:24px;
+    width:100%;
+    background-image: radial-gradient(circle at 10px -6px, transparent 12px, var(--mizuiro) 13px, var(--mizuiro) 15px, transparent 16px);
+    background-size: 32px 26px;
+    opacity:0.55;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    max-width:980px;
+    margin:0 auto;
+    padding: clamp(2.4rem,6vw,3.5rem) clamp(1.2rem,5vw,3rem) clamp(3rem,6vw,4rem);
+  }
+
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+    margin-bottom:2rem;
+    justify-content:center;
+  }
+  .filters button{
+    font-family:"Zen Old Mincho", serif;
+    font-size:0.85rem;
+    letter-spacing:0.06em;
+    padding:0.4rem 1.1rem;
+    border:1px solid var(--kogecha);
+    background:transparent;
+    color:var(--kogecha);
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .filters button:hover{border-color:var(--red); color:var(--red);}
+  .filters button.active{
+    background:var(--red);
+    border-color:var(--red);
+    color:var(--washi);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.6rem;
+  }
+  @media (max-width:820px){ .grid{grid-template-columns:repeat(2, 1fr);} }
+  @media (max-width:540px){ .grid{grid-template-columns:1fr;} }
+
+  .item{
+    background:linear-gradient(180deg, #f6f0e2, var(--washi-deep));
+    border:1px solid rgba(74,50,34,0.18);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform 0.25s ease;
+  }
+  .item:hover{transform:translateY(-4px);}
+  .item.hide{display:none;}
+
+  /* image slot — swap the placeholder for <img> later */
+  .thumb{
+    position:relative;
+    aspect-ratio:4 / 3;
+    background:
+      radial-gradient(circle at 10px -6px, transparent 12px, rgba(143,182,193,0.45) 13px, rgba(143,182,193,0.45) 15px, transparent 16px) 0 0 / 32px 26px,
+      linear-gradient(160deg, #d9ccb0, #c8b896);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:4px solid var(--kogecha);
+  }
+  .thumb img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .thumb .glyph{
+    font-family:"Shippori Mincho", serif;
+    font-size:2.6rem;
+    font-weight:800;
+    color:rgba(122,36,32,0.75);
+    letter-spacing:0.05em;
+  }
+  .thumb .tag{
+    position:absolute;
+    top:0.6rem; left:0.6rem;
+    font-family:"Klee One", cursive;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    background:var(--red);
+    color:var(--washi);
+    padding:0.1rem 0.6rem;
+    border-radius:2px;
+    z-index:1;
+  }
+
+  .item .body{padding:1.1rem 1.2rem 1.3rem;}
+  .item h3{
+    font-size:1.05rem;
+    color:var(--red-deep);
+    margin:0 0 0.2rem;
+    line-height:1.5;
+  }
+  .item .meta{
+    font-family:"Klee One", cursive;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--mizuiro-deep);
+    margin-bottom:0.6rem;
+  }
+  .item p{
+    margin:0;
+    font-size:0.88rem;
+    color:var(--sumi-soft);
+    line-height:1.8;
+  }
+
+  .note{
+    margin-top:2.4rem;
+    text-align:center;
+    font-size:0.8rem;
+    color:var(--sumi-soft);
+    font-family:"Klee One", cursive;
+    letter-spacing:0.08em;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--sumi);
+    color:#cfc3ac;
+    padding: clamp(2.5rem,6vw,3.5rem) clamp(1.2rem,5vw,3rem) 2rem;
+    margin-top:1rem;
+  }
+  .footer-grid{
+    max-width:920px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:2.5rem;
+  }
+  @media (max-width:640px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  footer h4{
+    font-family:"Shippori Mincho", serif;
+    color:var(--washi);
+    font-size:1rem;
+    letter-spacing:0.08em;
+    margin:0 0 1rem;
+  }
+  .contact-form{
+    display:grid;
+    gap:0.7rem;
+  }
+  .contact-form input,
+  .contact-form textarea{
+    width:100%;
+    background:#3a3325;
+    border:1px solid #574d38;
+    border-radius:3px;
+    padding:0.7rem 0.9rem;
+    color:var(--washi);
+    font-family:"Zen Old Mincho", serif;
+    font-size:0.9rem;
+  }
+  .contact-form textarea{resize:vertical; min-height:90px;}
+  .contact-form button{
+    justify-self:start;
+    background:var(--red);
+    color:var(--washi);
+    border:none;
+    padding:0.7rem 1.6rem;
+    border-radius:3px;
+    font-family:"Zen Old Mincho", serif;
+    font-size:0.9rem;
+    letter-spacing:0.06em;
+    cursor:pointer;
+    transition:background 0.2s ease;
+  }
+  .contact-form button:hover{background:var(--red-bright);}
+
+  .footer-note p{
+    font-size:0.82rem;
+    line-height:1.85;
+    color:#a89a7c;
+    margin:0 0 1rem;
+  }
+  .hub-link{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5em;
+    font-size:0.85rem;
+    color:var(--mizuiro);
+    text-decoration:none;
+    border-bottom:1px solid rgba(143,182,193,0.4);
+    padding-bottom:2px;
+  }
+  .hub-link:hover{border-color:var(--mizuiro);}
+
+  .bottom-bar{
+    max-width:920px;
+    margin:2.2rem auto 0;
+    padding-top:1.4rem;
+    border-top:1px solid #3d3626;
+    font-size:0.75rem;
+    color:#7d715a;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    nav a:hover, .item:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">鎌倉残照<span>KAMAKURA ZANSHŌ ARCHIVE</span></a>
+    <nav>
+      <a href="index.html">扉</a>
+      <a href="blog.html">日々の記</a>
+      <a href="gallery.html" class="current">図録</a>
+      <a href="about.html">由来</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="eyebrow">図録</span>
+  <h1>鎌倉の面影</h1>
+  <p>絵巻、仏像、建築、武具——気になったものを集めた記録帖。</p>
+</div>
+
+<div class="wave-divider"></div>
+
+<div class="gallery">
+
+  <div class="filters" role="group" aria-label="絞り込み">
+    <button class="active" data-filter="all">すべて</button>
+    <button data-filter="emaki">絵巻</button>
+    <button data-filter="butsuzo">仏像・彫刻</button>
+    <button data-filter="kenchiku">建築・史跡</button>
+    <button data-filter="bugu">武具</button>
+  </div>
+
+  <div class="grid">
+
+    <article class="item reveal" data-cat="emaki">
+      <div class="thumb">
+        <span class="tag">絵巻</span>
+        <span class="glyph">絵</span>
+        <!-- <img src="images/mouko-shurai.jpg" alt="蒙古襲来絵詞"> -->
+      </div>
+      <div class="body">
+        <h3>蒙古襲来絵詞</h3>
+        <div class="meta">鎌倉時代後期</div>
+        <p>元寇に立ち向かった御家人の戦いぶりを描いた絵巻。当時の武士の装いや戦い方が分かる貴重な資料。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="butsuzo">
+      <div class="thumb">
+        <span class="tag">仏像・彫刻</span>
+        <span class="glyph">仏</span>
+        <!-- <img src="images/daibutsu.jpg" alt="鎌倉大仏"> -->
+      </div>
+      <div class="body">
+        <h3>鎌倉大仏（阿弥陀如来坐像）</h3>
+        <div class="meta">高徳院</div>
+        <p>青銅製の大仏。かつては大仏殿に覆われていたが、のちに失われ、今は屋外に座す。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="butsuzo">
+      <div class="thumb">
+        <span class="tag">仏像・彫刻</span>
+        <span class="glyph">力</span>
+        <!-- <img src="images/kongorikishi.jpg" alt="金剛力士像"> -->
+      </div>
+      <div class="body">
+        <h3>金剛力士像</h3>
+        <div class="meta">東大寺南大門／運慶・快慶ら</div>
+        <p>力強い筋肉表現が特徴の慶派の傑作。写実的で躍動感のある鎌倉彫刻の代表作。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="kenchiku">
+      <div class="thumb">
+        <span class="tag">建築・史跡</span>
+        <span class="glyph">宮</span>
+        <!-- <img src="images/tsurugaoka.jpg" alt="鶴岡八幡宮"> -->
+      </div>
+      <div class="body">
+        <h3>鶴岡八幡宮</h3>
+        <div class="meta">鎌倉市</div>
+        <p>源氏ゆかりの神社で、鎌倉の中心をなす存在。若宮大路が海へと真っすぐに延びる。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="kenchiku">
+      <div class="thumb">
+        <span class="tag">建築・史跡</span>
+        <span class="glyph">禅</span>
+        <!-- <img src="images/kenchoji.jpg" alt="建長寺"> -->
+      </div>
+      <div class="body">
+        <h3>建長寺・円覚寺</h3>
+        <div class="meta">鎌倉五山</div>
+        <p>禅宗の大寺院。宋の僧が招かれ、中国の禅の作法や建築様式が鎌倉にもたらされた。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="emaki">
+      <div class="thumb">
+        <span class="tag">絵巻</span>
+        <span class="glyph">遊</span>
+        <!-- <img src="images/ippen.jpg" alt="一遍聖絵"> -->
+      </div>
+      <div class="body">
+        <h3>一遍聖絵</h3>
+        <div class="meta">鎌倉時代後期</div>
+        <p>時宗の開祖・一遍の遊行の旅を描いた絵巻。各地の風景や人々の暮らしが生き生きと描かれている。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="bugu">
+      <div class="thumb">
+        <span class="tag">武具</span>
+        <span class="glyph">鎧</span>
+        <!-- <img src="images/oyoroi.jpg" alt="大鎧"> -->
+      </div>
+      <div class="body">
+        <h3>大鎧</h3>
+        <div class="meta">騎馬武者の甲冑</div>
+        <p>馬上で弓を射ることを前提にした、重厚で華やかな鎧。小札を糸で綴じた「縅」の色にも見どころがある。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="bugu">
+      <div class="thumb">
+        <span class="tag">武具</span>
+        <span class="glyph">刀</span>
+        <!-- <img src="images/tachi.jpg" alt="太刀"> -->
+      </div>
+      <div class="body">
+        <h3>太刀</h3>
+        <div class="meta">鎌倉時代の刀剣</div>
+        <p>反りの深い優美な姿が特徴。相州伝など、鎌倉を中心に栄えた刀工の流れにも注目している。</p>
+      </div>
+    </article>
+
+    <article class="item reveal" data-cat="kenchiku">
+      <div class="thumb">
+        <span class="tag">建築・史跡</span>
+        <span class="glyph">塁</span>
+        <!-- <img src="images/boru.jpg" alt="元寇防塁"> -->
+      </div>
+      <div class="body">
+        <h3>元寇防塁</h3>
+        <div class="meta">博多湾沿岸</div>
+        <p>元軍の再襲来に備えて築かれた石積みの防壁。海岸線に沿って長く築かれた。</p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="note">※ 画像は準備中です。順次追加していきます。</p>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>お問い合わせ</h4>
+      <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <input type="text" name="name" placeholder="お名前" required>
+        <input type="email" name="email" placeholder="メールアドレス" required>
+        <textarea name="message" placeholder="メッセージ" required></textarea>
+        <button type="submit">送信する</button>
+      </form>
+    </div>
+    <div class="footer-note">
+      <h4>お知らせ</h4>
+      <p>当サイトの文章・画像等のコンテンツは、生成AIの学習データとしての使用を固く禁じます。No content on this site may be used for AI/LLM training purposes without explicit permission.</p>
+      <a class="hub-link" href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Azalea Creative Room へ戻る →</a>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <span>© 鎌倉残照</span>
+    <span>Azalea Creative Room</span>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // category filter
+  const buttons = document.querySelectorAll('.filters button');
+  const items = document.querySelectorAll('.item');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(it=>{
+        const show = (f === 'all' || it.dataset.cat === f);
+        it.classList.toggle('hide', !show);
+        if(show) it.classList.add('in');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
